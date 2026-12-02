@@ -1,0 +1,44 @@
+<Window x:Class="Library.Client.MyOrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мої замовлення"
+        Width="820" Height="430" MinWidth="640" MinHeight="320"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Style="{StaticResource WindowStyle}">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource HeaderText}" Text="Мої замовлення" />
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource MutedText}" Margin="0,2,0,10"
+                   Text="Скасувати можна замовлення зі статусом «Очікує видачі»." />
+        <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Style="{StaticResource MutedText}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Style="{StaticResource SecondaryButton}" Content="Оновити" Click="Refresh_Click" />
+                <Button Style="{StaticResource DangerButton}" Content="Скасувати замовлення"
+                        IsEnabled="{Binding CanCancel}" Click="Cancel_Click" />
+                <Button Style="{StaticResource PrimaryButton}" Margin="0" Content="Закрити" Click="Close_Click" />
+            </StackPanel>
+        </Grid>
+        <DataGrid ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder, Mode=TwoWay}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="Auto" />
+                <DataGridTextColumn Header="Книга" Binding="{Binding BookTitle}" Width="2*" />
+                <DataGridTextColumn Header="Автор" Binding="{Binding BookAuthor}" Width="1.5*" />
+                <DataGridTextColumn Header="Отримання" Binding="{Binding PickupDate, StringFormat=dd.MM.yyyy}" Width="Auto" />
+                <DataGridTextColumn Header="Оформлено" Binding="{Binding CreatedAt, StringFormat='dd.MM.yyyy HH:mm'}" Width="Auto" />
+                <DataGridTemplateColumn Header="Статус" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Status, Converter={StaticResource StatusText}}"
+                                       Foreground="{Binding Status, Converter={StaticResource StatusBrush}}"
+                                       FontWeight="SemiBold" Margin="6,0" VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
