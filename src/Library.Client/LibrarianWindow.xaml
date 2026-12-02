@@ -35,12 +35,12 @@
         </Grid>
         <DataGrid ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder, Mode=TwoWay}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="Auto" />
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="40" />
                 <DataGridTextColumn Header="Читач" Binding="{Binding ReaderName}" Width="1.6*" />
                 <DataGridTextColumn Header="Книга" Binding="{Binding BookTitle}" Width="1.8*" />
                 <DataGridTextColumn Header="Автор" Binding="{Binding BookAuthor}" Width="1.4*" />
-                <DataGridTextColumn Header="Отримання" Binding="{Binding PickupDate, StringFormat=dd.MM.yyyy}" Width="Auto" />
-                <DataGridTemplateColumn Header="Статус" Width="Auto">
+                <DataGridTextColumn Header="Отримання" Binding="{Binding PickupDate, StringFormat=dd.MM.yyyy}" Width="88" />
+                <DataGridTemplateColumn Header="Статус" Width="112">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Status, Converter={StaticResource StatusText}}"

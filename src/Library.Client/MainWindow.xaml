@@ -75,9 +75,9 @@
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Назва" Binding="{Binding Title}" Width="2*" />
                     <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="1.6*" />
-                    <DataGridTextColumn Header="Жанр" Binding="{Binding Genre}" Width="Auto" />
-                    <DataGridTextColumn Header="Рік" Binding="{Binding Year}" Width="Auto" />
-                    <DataGridTextColumn Header="Вільно" Binding="{Binding AvailabilityText}" Width="Auto" />
+                    <DataGridTextColumn Header="Жанр" Binding="{Binding Genre}" Width="86" />
+                    <DataGridTextColumn Header="Рік" Binding="{Binding Year}" Width="48" />
+                    <DataGridTextColumn Header="Вільно" Binding="{Binding AvailabilityText}" Width="62" />
                 </DataGrid.Columns>
             </DataGrid>
 
